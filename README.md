@@ -1,5 +1,7 @@
 Problem Statement ID	:- SIH26263
+
 Problem Statement Title	:- Development of an APAAR ID-Based Student Data Management and Verification Platform for AICTE-Approved Institutions
+
 Description	:- Problem Description AICTE currently receives student-related information from approved institutions through different data submission mechanisms. 
 While PGDM institutions provide detailed student data annually, other AICTE-approved institutions primarily provide statistical information such as total enrolment during the approval process. 
 This creates challenges in maintaining complete, authentic, and verifiable student records. With APAAR ID serving as a national academic identity, there is a need to develop an integrated digital platform that uses APAAR ID as a unique academic identifier for students enrolled in AICTE-approved institutions.
