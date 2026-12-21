@@ -1,54 +1,176 @@
-Problem Statement ID	:- SIH26263
+# AERVIS — AICTE Enrollment Verification & Risk Intelligence System
 
-Problem Statement Title	:- Development of an APAAR ID-Based Student Data Management and Verification Platform for AICTE-Approved Institutions
+> **Smart India Hackathon 2026 Prototype — Team Phoeniix (`SIH26263`, Idea ID `225440`)**
+> Interactive React 19 + TypeScript + Vite 8 dashboard prototype for APAAR ID-based student admission validation, intake-overrun detection, cross-institution duplicate flagging, explainable risk scoring, and audit-case management.
+>
+> **Demo Video:** https://youtu.be/8_OMO8CFnLA | **Pitch Deck:** `SIH2026-Team-Phoeniix-198833.pdf`
 
-Description	:- Problem Description AICTE currently receives student-related information from approved institutions through different data submission mechanisms. 
-While PGDM institutions provide detailed student data annually, other AICTE-approved institutions primarily provide statistical information such as total enrolment during the approval process. 
-This creates challenges in maintaining complete, authentic, and verifiable student records. With APAAR ID serving as a national academic identity, there is a need to develop an integrated digital platform that uses APAAR ID as a unique academic identifier for students enrolled in AICTE-approved institutions.
-The proposed solution should enable institutions to securely submit student-level data to the AICTE portal after the completion of admissions and facilitate real-time verification and monitoring of student records. Key Requirements 
-1. Develop a secure platform/API through which AICTE-approved institutions can upload and update student-level information using APAAR ID as the unique identifier.
-2. Provide data fields for: o Approved Intake o Actual Student Enrolment o Supernumerary Seats o NRI Category o OCI Status o Foreign National (FN) Status o Other relevant student information.
-3. Provide automated validation to identify:
-    o Duplicate student records
-   o Invalid/missing APAAR IDs
-   o Admissions exceeding approved intake
-   o Inconsistencies in student data o Potential duplicate enrolment across institutions.
-4. Develop dashboards for AICTE and institutions for monitoring admissions and student records in real time.
-5. Provide a secure verification mechanism for authorized stakeholders such as AICTE, institutions, employers, and other regulatory bodies.
-6. Enable generation of verifiable student records linked to the student's academic identity.
-7. Provide integration/API capability with existing institutional and AICTE systems.
-8. Ensure appropriate data security, privacy, authentication, role-based access control, audit trails, and consent mechanisms.
-9. Enable generation of reports for policy-making, accreditation, monitoring, and regulatory purposes.
-10. Support printing/display of APAAR ID along with the student ID on certificates issued by degree-awarding bodies.
-    Expected Solution Participants are expected to develop a scalable, secure, interoperable and user-friendly APAAR-based Student Data Management and Verification System that can be integrated with the AICTE portal.
-    The solution should provide: Institution → Student Data Upload → APAAR Validation → Data Verification → AICTE Central Repository → Analytics & Monitoring → Authorized Verification Expected Outcome
-    The proposed solution should enable AICTE to establish authentic and verifiable student records linked to a national academic identity, facilitate real-time monitoring of admissions, detect excess enrolment, and strengthen data-driven governance and policy formulation.
-    Innovation Expected The solution should go beyond simple data collection by providing automated validation, intelligent anomaly detection, real-time monitoring, secure verification, and analytics, thereby creating a reliable national-level student data ecosystem for AICTE-approved institutions.
+---
 
-Category	:-software
+## 1. Project Overview
 
-Idea ID	:-225440
+- **Problem Statement (`SIH26263`):** *Development of an APAAR ID-Based Student Data Management and Verification Platform for AICTE-Approved Institutions*
+- **Solution:** **AERVIS** provides a centralized regulatory review interface where reviewers inspect institutions, synthetic student enrolment records (including Approved Intake, Supernumerary, NRI, OCI, FN categories), validation exceptions, deterministic risk profiles, submissions, audit cases, and reports.
 
-Idea Title	:- AERVIS: AICTE Enrollment Verification and Risk Intelligence System
+> **Prototype Notice:** This repository implements a **client-side React prototype** backed by synthetic seed data (`src/data/seedData.ts`) and deterministic scoring logic (`src/utils/engine.ts`). There is **no live backend server, database, blockchain node, or authorized APAAR/AICTE API connection** in this repo (`express`, `dotenv`, and `@google/genai` are listed in `package.json`, though no Express server or Gemini call exists yet).
 
-Technology Bucket	:-AI/ML, Cloud Computing, Blockchain
+---
 
-Description	:- AERVIS – APAAR-Based Student Data Management and Verification System AERVIS aims to address the gaps in student-level admission data management across AICTE-approved institutions. 
-The platform uses APAAR ID as a unique academic identifier to support reliable student record management, admission verification, and enrolment monitoring. 
-The proposed system will: - Allow institutions to submit and update student admission records through a portal, CSV/XLSX uploads, or APIs. 
-- Validate student data, identify missing or invalid APAAR ID formats, and flag duplicate or inconsistent records.
-- Compare actual enrolment with approved intake, including relevant seat categories such as supernumerary, NRI, OCI, and Foreign National (FN).
-- Detect potential duplicate enrolments across institutions and route discrepancies for further review.
-- Provide dashboards for AICTE and institutions to monitor admissions, identify exceptions, and generate regulatory reports.
-- Enable secure student record verification for authorized stakeholders, with appropriate access controls and audit trails.
-By bringing admission records and validation processes into a common platform, AERVIS aims to reduce manual reconciliation, improve data accuracy, and support more reliable regulatory monitoring and policy decisions.
-Integration with APAAR and existing institutional systems will depend on authorized access to the relevant services.
+## 2. Implemented Features
 
-Abstract/Summary	:- AERVIS – APAAR-Based Student Data Management and Verification System 
-AERVIS is a proposed platform for managing and verifying student-level admission records across AICTE-approved institutions using APAAR ID as the unique academic identifier. 
-Institutions can securely upload and update student data through a portal or API. 
-The system validates APAAR ID formats, identifies duplicate or inconsistent records, checks admissions against approved intake, and flags potential duplicate enrolments across institutions. 
-AICTE and institutional dashboards support admission monitoring, while authorized stakeholders can access verification services. 
-The platform maintains audit trails and generates reports to support regulatory monitoring and policy decisions, with appropriate authentication, role-based access control, and data privacy safeguards.
+Verified directly against `src/App.tsx`, `src/utils/engine.ts`, `src/components/views/`, and `src/components/ui/`:
 
-Youtube Link:	https://youtu.be/8_OMO8CFnLA
+- **8 Interactive Views (Hash Router via `useHashRouter.ts`):**
+  1. **Overview (`OverviewView.tsx`):** KPI summary strip, institution triage entry points, and cross-view navigation.
+  2. **Institutions Directory (`InstitutionsView.tsx`):** Searchable directory with slide-over `InstitutionDetailDrawer.tsx`.
+  3. **Enrolment Records (`EnrolmentRecordsView.tsx`):** Filterable synthetic APAAR student records with `RecordDetailDrawer.tsx`.
+  4. **Submissions (`SubmissionsView.tsx`):** Admission batch submission tracking view.
+  5. **Validation Exceptions (`ExceptionsView.tsx`):** Blocking errors, warnings, and review-required flags.
+  6. **Risk Intelligence (`RiskIntelligenceView.tsx`):** Explainable weighted institution risk breakdown computed by `calculateInstitutionRisk()`.
+  7. **Audit Cases (`AuditCasesView.tsx`):** Review case management workflow.
+  8. **Reports (`ReportsView.tsx`):** Regulatory reporting & summary view.
+- **Deterministic Risk Scoring Engine (`src/utils/engine.ts`):**
+  - Default weights: **Intake Overrun (30%)**, **Cross-Institution Duplicates (25%)**, **Exception Density (20%)**, **Late Submission (15%)**, **Corroboration Gap (10%)**.
+  - Generates explainable indicator cards (`formula`, `threshold`, `rawValue`, `scoreContribution`, `severity`) and supports reviewer overrides without labeling institutions as fraudulent.
+- **Power-User UX:**
+  - Collapsible sidebar (`240px` ↔ `64px`), global **`Cmd+K` / `Ctrl+K` Command Palette** (`CommandPalette.tsx`), toast notifications, skeleton/empty states, confirmation dialogs, and dismissible prototype disclaimer banner (`DisclaimerBanner.tsx`, persisted in `localStorage`) + `AboutModal.tsx`.
+
+---
+
+## 3. Architecture & Data Flow
+
+```mermaid
+flowchart TD
+    Browser["Reviewer Browser\n(React 19 + TypeScript + Vite 8 + Tailwind v4)"] --> App["src/App.tsx + AppContext\n(Hash Router + Cmd+K Palette)"]
+    Seed["src/data/seedData.ts\n(Synthetic Institutions, Records, Exceptions)"] --> App
+    App --> Engine["src/utils/engine.ts\n(Deterministic Risk Weights & Formulas)"]
+    Engine --> Views["8 Views\n(Overview, Institutions, Enrolment Records,\nSubmissions, Exceptions, Risk Intelligence,\nAudit Cases, Reports)"]
+    Views --> Drawers["Detail Drawers & Modals\n(Institution / Record / About / Command)"]
+    App <--> LS[("localStorage\n(Disclaimer preference)")]
+```
+
+### Technology Stack
+
+Verified from `package.json`:
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React `19.0.1`, TypeScript `7.0.2`, Vite `8.3.0` (`@vitejs/plugin-react`), Tailwind CSS `4.3.3` (`@tailwindcss/vite`), `lucide-react`, `motion` |
+| **State & Routing** | React Context (`AppContext.tsx`), custom hash router (`useHashRouter.ts`) |
+| **Installed (Not Yet Wired)** | `express` `^4.21.2`, `dotenv` `^17.2.3`, `@google/genai` `^2.4.0` |
+| **Database / External APIs** | None implemented (synthetic seed dataset only) |
+
+---
+
+## 4. Project Structure
+
+```text
+SIH2026-Phoeniix-SIH26263/
+├── .env.example                     # Placeholder env variables template
+├── .gitignore                       # Git ignore rules
+├── README.md                        # Project documentation
+├── SIH2026-Team-Phoeniix-198833.pdf # SIH 2026 presentation deck
+├── index.html                       # HTML entry point
+├── metadata.json                    # App metadata
+├── package.json                     # Scripts & dependencies
+├── tsconfig.json                    # TypeScript configuration
+├── vite.config.ts                   # Vite 8 config (`@` alias, DISABLE_HMR)
+└── src/
+    ├── App.tsx                      # Shell, sidebar, navbar, Cmd+K, 8 views
+    ├── main.tsx                     # React entry point
+    ├── index.css                    # Tailwind CSS v4 entry
+    ├── context/AppContext.tsx       # Shared client state
+    ├── data/seedData.ts             # Synthetic demo dataset
+    ├── types/index.ts               # Domain interfaces
+    ├── utils/
+    │   ├── engine.ts                # Explainable weighted risk engine
+    │   └── useHashRouter.ts         # Client hash routing hook
+    └── components/
+        ├── layout/                  # Navbar, Sidebar, DisclaimerBanner
+        ├── ui/                      # CommandPalette, DataTable, Drawer, KpiCard, Chips, etc.
+        └── views/                   # 8 dashboard views + 2 detail drawers
+```
+
+---
+
+## 5. Prerequisites & Installation
+
+- **Node.js:** v18+ (v20/v22 LTS recommended)
+- **npm:** v9+
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Tejaswini-2006/SIH2026-Phoeniix-SIH26263.git
+cd SIH2026-Phoeniix-SIH26263
+
+# 2. Install dependencies
+npm install
+
+# 3. (Optional) Copy environment template
+cp .env.example .env
+```
+
+---
+
+## 6. Available Commands & Running Locally
+
+Verified from `package.json`:
+
+| Command | Script | Description |
+|---|---|---|
+| `npm run dev` | `vite --port=3000 --host=0.0.0.0` | Starts local dev server on `http://localhost:3000` |
+| `npm run build` | `vite build` | Builds production static bundle into `dist/` |
+| `npm run preview` | `vite preview` | Previews production bundle locally |
+| `npm run lint` | `tsc --noEmit` | Runs TypeScript type-checking |
+
+---
+
+## 7. Environment Variables
+
+Defined in `.env.example` (templates only — not currently read by client code):
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Placeholder for optional server-side AI features (never expose via `VITE_*`) |
+| `APP_URL` | Placeholder hosted URL |
+| `DISABLE_HMR` | Optional dev flag in `vite.config.ts` (`"true"` disables HMR/watching) |
+
+---
+
+## 8. Security & Privacy Analysis
+
+- **No Real Student PII:** Uses exclusively synthetic data (`seedData.ts`) and explicitly surfaces a dismissible disclaimer banner.
+- **No Hardcoded Secrets:** Verified no API keys, tokens, or credentials exist in source files.
+- **Production Requirements (Before Any Real Deployment):** Real APAAR/AICTE student data is sensitive PII — production requires OAuth2/OIDC SSO with strict RBAC (institution vs. regulator vs. verifier), TLS, encryption at rest, immutable audit logging, explicit student consent flows, rate limiting, and server-side validation APIs.
+
+---
+
+## 9. Feasibility & Scalability
+
+- **Feasibility:** High as an interactive UX/risk-scoring prototype demonstrating regulatory workflows cleanly with zero backend dependency.
+- **Scalability:** Static Vite build deploys cleanly on any CDN. Real national-scale AICTE deployment would require partitioned PostgreSQL storage, asynchronous CSV/XLSX ingestion queues, indexed APAAR deduplication services (Bloom filter / hash index), and horizontally scaled API gateways.
+
+---
+
+## 10. Future Scope
+
+- Build the backend API (Node/Express or FastAPI) + PostgreSQL schema with real CSV/XLSX ingestion, APAAR format validation, and RBAC auth.
+- Add immutable audit logs and consent-gated verifier endpoints.
+- Add unit tests (Vitest) covering `calculateInstitutionRisk()` formulas, edge cases, and overrides.
+- Remove unused dependencies or wire optional server-side `@google/genai` explanations behind a hardened API proxy.
+
+---
+
+## 11. Contributing
+
+1. Fork the repository and create a branch (`git checkout -b feature/your-feature`).
+2. Keep synthetic data clearly labeled; never commit real student IDs or PII.
+3. Run `npm run lint` (`tsc --noEmit`) and `npm run build` before submitting a PR.
+
+---
+
+## 12. Team & License
+
+- **Event:** Smart India Hackathon 2026 — **Team Phoeniix** (`SIH26263`, Idea ID `225440`)
+- **Repository:** https://github.com/Tejaswini-2006/SIH2026-Phoeniix-SIH26263
+- **License:** No `LICENSE` file is currently present in the repository.
